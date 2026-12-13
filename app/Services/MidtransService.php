@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\MidtransException;
 use App\Models\TopupOrder;
+use App\Models\TopupPackage;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -103,10 +104,8 @@ class MidtransService
             || !is_string($transaction['order_id'] ?? null)
             || !is_string($transaction['status_code'] ?? null)
             || !is_string($transaction['gross_amount'] ?? null)
-            || !is_string($transaction['signature_key'] ?? null)
             || !is_string($transaction['transaction_status'] ?? null)
             || $transaction['order_id'] !== $order->order_code
-            || !$this->hasValidNotificationSignature($transaction)
         ) {
             throw new MidtransException('Midtrans returned an invalid transaction status response.');
         }
@@ -218,6 +217,18 @@ class MidtransService
                 $order->status = 'completed';
             } elseif (in_array($nextPaymentStatus, ['failed', 'cancelled'], true) && $order->status === 'pending') {
                 $order->status = 'failed';
+            }
+
+            if (
+                in_array($nextPaymentStatus, ['failed', 'cancelled'], true)
+                && $order->stock_reserved
+            ) {
+                $package = TopupPackage::query()
+                    ->lockForUpdate()
+                    ->findOrFail($order->topup_package_id);
+
+                $package->increment('stock');
+                $order->stock_reserved = false;
             }
 
             $order->save();

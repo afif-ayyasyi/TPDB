@@ -87,8 +87,40 @@ class MidtransPaymentsTest extends TestCase
             'id' => $order->id,
             'payment_status' => 'paid',
             'status' => 'completed',
+            'stock_reserved' => true,
             'midtrans_transaction_id' => 'midtrans-transaction-123',
             'midtrans_payment_type' => 'bank_transfer',
+        ]);
+    }
+
+    public function test_expiration_notification_restores_reserved_stock_only_once(): void
+    {
+        config(['services.midtrans.server_key' => 'sandbox-server-key']);
+        $order = $this->createOrder(
+            paymentStatus: 'pending',
+            snapToken: 'snap-token-123',
+            stockReserved: true
+        );
+        $package = $order->package;
+        $notification = $this->settlementNotification($order);
+        $notification['transaction_status'] = 'expire';
+
+        $this->postJson(route('midtrans.notifications'), $notification)
+            ->assertOk()
+            ->assertExactJson(['status' => 'ok']);
+
+        $this->postJson(route('midtrans.notifications'), $notification)
+            ->assertOk()
+            ->assertExactJson(['status' => 'ok']);
+
+        $this->assertDatabaseHas('topup_orders', [
+            'id' => $order->id,
+            'payment_status' => 'cancelled',
+            'stock_reserved' => false,
+        ]);
+        $this->assertDatabaseHas('topup_packages', [
+            'id' => $package->id,
+            'stock' => 5,
         ]);
     }
 
@@ -143,7 +175,7 @@ class MidtransPaymentsTest extends TestCase
     public function test_legacy_order_cannot_be_charged_after_midtrans_is_added(): void
     {
         Http::preventStrayRequests();
-        $order = $this->createOrder(paymentStatus: 'untracked');
+        $order = $this->createOrder(paymentStatus: 'untracked', stockReserved: false);
 
         $this->withSession(['topup_guest_order_codes' => [$order->order_code]])
             ->post(route('topup.payment.start', ['order' => $order->order_code]))
@@ -166,9 +198,12 @@ class MidtransPaymentsTest extends TestCase
 
         $order = $this->createOrder(paymentStatus: 'pending', snapToken: 'snap-token-123');
         $this->withSession(['topup_guest_order_codes' => [$order->order_code]]);
+        $statusResponse = $this->settlementNotification($order);
+        unset($statusResponse['signature_key']);
+
         Http::fake([
             'api.sandbox.midtrans.com/v2/TU-TEST-ORDER/status' => Http::response(
-                $this->settlementNotification($order)
+                $statusResponse
             ),
         ]);
 
@@ -203,19 +238,13 @@ class MidtransPaymentsTest extends TestCase
         Http::preventStrayRequests();
 
         $order = $this->createOrder(paymentStatus: 'pending', snapToken: 'snap-token-123');
-        $pendingNotification = $this->settlementNotification($order);
-        $pendingNotification['status_code'] = '201';
-        $pendingNotification['transaction_status'] = 'pending';
-        $pendingNotification['signature_key'] = hash(
-            'sha512',
-            $pendingNotification['order_id']
-                .$pendingNotification['status_code']
-                .$pendingNotification['gross_amount']
-                .'sandbox-server-key'
-        );
+        $pendingStatusResponse = $this->settlementNotification($order);
+        $pendingStatusResponse['status_code'] = '201';
+        $pendingStatusResponse['transaction_status'] = 'pending';
+        unset($pendingStatusResponse['signature_key']);
         $this->withSession(['topup_guest_order_codes' => [$order->order_code]]);
         Http::fake([
-            'api.sandbox.midtrans.com/v2/TU-TEST-ORDER/status' => Http::response($pendingNotification),
+            'api.sandbox.midtrans.com/v2/TU-TEST-ORDER/status' => Http::response($pendingStatusResponse),
         ]);
 
         $this->postJson(route('topup.payment.confirm', ['order' => $order->order_code]))
@@ -284,12 +313,13 @@ class MidtransPaymentsTest extends TestCase
         ]);
     }
 
-    private function createPackage(Game $game): TopupPackage
+    private function createPackage(Game $game, int $stock = 5): TopupPackage
     {
         return TopupPackage::create([
             'game_id' => $game->id,
             'name' => '250 Diamonds',
             'quantity' => 250,
+            'stock' => $stock,
             'price' => 25000,
             'is_active' => true,
         ]);
@@ -297,10 +327,15 @@ class MidtransPaymentsTest extends TestCase
 
     private function createOrder(
         string $paymentStatus = 'unpaid',
-        ?string $snapToken = null
+        ?string $snapToken = null,
+        bool $stockReserved = true
     ): TopupOrder {
         $game = $this->createGame();
         $package = $this->createPackage($game);
+
+        if ($stockReserved) {
+            $package->decrement('stock');
+        }
 
         return TopupOrder::create([
             'order_code' => 'TU-TEST-ORDER',
@@ -312,6 +347,7 @@ class MidtransPaymentsTest extends TestCase
             'total_price' => $package->price,
             'status' => 'pending',
             'payment_status' => $paymentStatus,
+            'stock_reserved' => $stockReserved,
             'midtrans_snap_token' => $snapToken,
         ]);
     }

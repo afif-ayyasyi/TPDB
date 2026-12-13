@@ -10,10 +10,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class TopUpController extends Controller
@@ -47,27 +49,39 @@ class TopUpController extends Controller
             ],
         ]);
 
-        $package = $game->topupPackages()
-            ->where('is_active', true)
-            ->findOrFail($validated['topup_package_id']);
+        $order = DB::transaction(function () use ($validated, $game): TopupOrder {
+            $package = $game->topupPackages()
+                ->where('is_active', true)
+                ->lockForUpdate()
+                ->findOrFail($validated['topup_package_id']);
 
-        do {
-            $orderCode = 'TU-'.now()->format('YmdHis').'-'.strtoupper(Str::random(10));
-        } while (TopupOrder::where('order_code', $orderCode)->exists());
+            if ($package->stock < 1) {
+                throw ValidationException::withMessages([
+                    'topup_package_id' => 'Stok paket habis. Silakan pilih paket lain.',
+                ]);
+            }
 
-        $order = TopupOrder::create([
-            'user_id' => Auth::id(),
-            'order_code' => $orderCode,
-            'game_id' => $game->id,
-            'topup_package_id' => $package->id,
-            'game_user_id' => $validated['game_user_id'],
-            'game_server_id' => $validated['game_server_id'] ?? null,
-            'package_name' => $package->name,
-            'quantity' => $package->quantity,
-            'total_price' => $package->price,
-            'status' => 'pending',
-            'payment_status' => 'unpaid',
-        ]);
+            do {
+                $orderCode = 'TU-'.now()->format('YmdHis').'-'.strtoupper(Str::random(10));
+            } while (TopupOrder::where('order_code', $orderCode)->exists());
+
+            $package->decrement('stock');
+
+            return TopupOrder::create([
+                'user_id' => Auth::id(),
+                'order_code' => $orderCode,
+                'game_id' => $game->id,
+                'topup_package_id' => $package->id,
+                'game_user_id' => $validated['game_user_id'],
+                'game_server_id' => $validated['game_server_id'] ?? null,
+                'package_name' => $package->name,
+                'quantity' => $package->quantity,
+                'total_price' => $package->price,
+                'status' => 'pending',
+                'payment_status' => 'unpaid',
+                'stock_reserved' => true,
+            ]);
+        });
 
         if (! Auth::check()) {
             $guestOrderCodes = Session::get('topup_guest_order_codes', []);

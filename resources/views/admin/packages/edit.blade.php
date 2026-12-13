@@ -7,8 +7,6 @@
     <meta name="theme-color" content="#080f1e">
     <title>Edit Paket — TopUpZone Admin</title>
 
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=10') }}">
-
     <style>
         :root {
             --bg: #080f1e;
@@ -855,6 +853,7 @@
             .form-actions .button { width: 100%; }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     <div class="page-shell admin-panel">
@@ -903,7 +902,7 @@
                                 <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                             </svg>
                         </span>
-                        <span class="brand-name">TopUp<span>Zone</span></span>
+                        <span class="brand-name">TopUp <span>Game Zone</span></span>
                     </a>
 
                     <nav class="top-nav">
@@ -951,7 +950,7 @@
                 </div>
 
                 @if ($errors->any())
-                    <div class="alert">
+                    <div class="alert alert-error">
                         <strong>Periksa kembali data yang kamu masukkan.</strong>
                         <ul>
                             @foreach ($errors->all() as $error)
@@ -1064,6 +1063,36 @@
                                         </div>
 
                                         @error('quantity')
+                                            <div class="field-error">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="stock" class="field-label">
+                                            Stok tersedia <span class="required">*</span>
+                                        </label>
+
+                                        <div class="input-wrap">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"></path>
+                                                <path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 21v-8.8"></path>
+                                            </svg>
+
+                                            <input
+                                                id="stock"
+                                                type="number"
+                                                name="stock"
+                                                class="control"
+                                                value="{{ old('stock', $package->stock) }}"
+                                                min="0"
+                                                step="1"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="field-hint">Jumlah paket yang tersedia. Stok berkurang saat pesanan dibuat.</div>
+
+                                        @error('stock')
                                             <div class="field-error">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -1276,13 +1305,9 @@
             );
 
             previewStatus.textContent = active ? 'Aktif' : 'Nonaktif';
-            previewStatus.style.color = active ? '#70e0ae' : '#ffbd83';
-            previewStatus.style.borderColor = active
-                ? 'rgba(112,224,174,.17)'
-                : 'rgba(255,189,131,.17)';
-            previewStatus.style.background = active
-                ? 'rgba(45,190,128,.08)'
-                : 'rgba(255,163,74,.08)';
+            previewStatus.style.color = active ? '#166534' : '#9a3412';
+            previewStatus.style.borderColor = active ? '#86efac' : '#fdba74';
+            previewStatus.style.background = active ? '#dcfce7' : '#ffedd5';
         }
 
         nameInput.addEventListener('input', updatePreview);

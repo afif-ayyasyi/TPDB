@@ -11,6 +11,7 @@ class TopupPackage extends Model
         'game_id',
         'name',
         'quantity',
+        'stock',
         'price',
         'is_active',
     ];
@@ -20,6 +21,7 @@ class TopupPackage extends Model
         return [
             'is_active' => 'boolean',
             'quantity' => 'integer',
+            'stock' => 'integer',
             'price' => 'integer',
         ];
     }

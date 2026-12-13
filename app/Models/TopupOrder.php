@@ -19,10 +19,18 @@ class TopupOrder extends Model
         'total_price',
         'status',
         'payment_status',
+        'stock_reserved',
         'midtrans_snap_token',
         'midtrans_transaction_id',
         'midtrans_payment_type',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'stock_reserved' => 'boolean',
+        ];
+    }
 
     public function game(): BelongsTo
     {

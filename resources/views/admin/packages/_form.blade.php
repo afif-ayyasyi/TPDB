@@ -1070,7 +1070,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=10') }}">
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     <div class="page-shell admin-panel">
@@ -1112,7 +1112,7 @@
                                 <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                             </svg>
                         </span>
-                        <span class="brand-name">TopUp<span>Zone</span></span>
+                        <span class="brand-name">TopUp <span>Game Zone</span></span>
                     </a>
 
                     <nav class="top-nav" aria-label="Navigasi admin">
@@ -1167,7 +1167,7 @@
                 </div>
 
                 @if ($errors->any())
-                    <div class="alert">
+                    <div class="alert alert-error">
                         <strong>Periksa kembali data yang kamu masukkan.</strong>
                         <ul>
                             @foreach ($errors->all() as $error)
@@ -1457,13 +1457,9 @@
                 );
 
             previewStatus.textContent = isActive ? 'Aktif' : 'Nonaktif';
-            previewStatus.style.color = isActive ? '#70e0ae' : '#ffbd83';
-            previewStatus.style.borderColor = isActive
-                ? 'rgba(112,224,174,.17)'
-                : 'rgba(255,189,131,.17)';
-            previewStatus.style.background = isActive
-                ? 'rgba(45,190,128,.08)'
-                : 'rgba(255,163,74,.08)';
+            previewStatus.style.color = isActive ? '#166534' : '#9a3412';
+            previewStatus.style.borderColor = isActive ? '#86efac' : '#fdba74';
+            previewStatus.style.background = isActive ? '#dcfce7' : '#ffedd5';
         }
 
         nameInput.addEventListener('input', updatePreview);

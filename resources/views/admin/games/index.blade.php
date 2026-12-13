@@ -6,8 +6,6 @@
     <meta name="theme-color" content="#f5f5f4">
     <title>Kelola Game — TopUpZone Admin</title>
 
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=10') }}">
-
     <style>
         :root {
             --game-red: #e53a35;
@@ -896,6 +894,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     <div class="page-shell admin-panel">
@@ -903,7 +902,7 @@
             <header class="topbar">
                 <a href="{{ route('admin.orders.index') }}" class="brand">
                     <span class="brand-mark">♟</span>
-                    <span class="brand-name">TopUp<span>Zone</span></span>
+                    <span class="brand-name">TopUp <span>Game Zone</span></span>
                 </a>
 
                 <nav class="top-nav">

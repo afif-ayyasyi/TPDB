@@ -1276,29 +1276,9 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=6') }}">
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
-    @php
-        $heroGame = $games->first(function ($game) {
-            foreach (['webp', 'jpg', 'jpeg', 'png'] as $extension) {
-                if (file_exists(public_path('images/games/' . $game->slug . '.' . $extension))) {
-                    return true;
-                }
-            }
-
-            return false;
-        }) ?? $games->first();
-        $heroImage = null;
-        if ($heroGame) {
-            foreach (['webp', 'jpg', 'jpeg', 'png'] as $extension) {
-                if (file_exists(public_path('images/games/' . $heroGame->slug . '.' . $extension))) {
-                    $heroImage = asset('images/games/' . $heroGame->slug . '.' . $extension);
-                    break;
-                }
-            }
-        }
-    @endphp
     <div class="page-shell home-page">
         <div class="app-layout">
             <aside class="sidebar">
@@ -1360,7 +1340,7 @@
                                 <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                             </svg>
                         </span>
-                        <span class="brand-name">TopUp<span>Zone</span></span>
+                        <span class="brand-name">TopUp <span>Game Zone</span></span>
                     </a>
                     <nav class="top-nav" aria-label="Navigasi utama">
                         <a href="{{ route('home') }}" class="active">Beranda</a>
@@ -1461,28 +1441,8 @@
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="showcase-card">
-                            <div class="showcase-image">
-                                @if ($heroImage)
-                                    <img src="{{ $heroImage }}" alt="{{ $heroGame->name }}" fetchpriority="high">
-                                @else
-                                    <div class="showcase-placeholder">
-                                        <span>TOPUPZONE</span>
-                                        <strong>Pilih game<br>untuk mulai top up</strong>
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="showcase-caption">
-                                <div>
-                                    <span>Game pilihan</span>
-                                    <strong>{{ $heroGame?->name ?? 'TopUpZone' }}</strong>
-                                </div>
-                                <a href="{{ $heroGame ? route('topup.show', ['game' => $heroGame->slug]) : '#games' }}" class="showcase-arrow" aria-label="Lihat game">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h14m-7-7 7 7-7 7"></path>
-                                    </svg>
-                                </a>
-                            </div>
+                        <div class="brand-showcase">
+                            <img src="{{ asset('images/games/TopUp Game Zone Logo.png') }}" alt="Logo TopUp Game Zone" fetchpriority="high">
                         </div>
                     </div>
                 </section>

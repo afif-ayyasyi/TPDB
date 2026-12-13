@@ -6,8 +6,6 @@
     <meta name="theme-color" content="#f5f5f4">
     <title>{{ $pageTitle }} — TopUpZone Admin</title>
 
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=10') }}">
-
     <style>
         :root {
             --game-red: #e53a35;
@@ -683,6 +681,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     <div class="page-shell admin-panel">
@@ -694,7 +693,7 @@
                             <path d="M13.2 2.8 5.8 13h5.1l-.5 8.2L18.2 11h-5.1l.1-8.2Z" fill="currentColor"/>
                         </svg>
                     </span>
-                    <span class="brand-name">TopUp<span>Zone</span></span>
+                    <span class="brand-name">TopUp <span>Game Zone</span></span>
                 </a>
 
                 <nav class="top-nav" aria-label="Navigasi admin">
@@ -733,7 +732,7 @@
             </section>
 
             @if ($errors->any())
-                <div class="alert">
+                <div class="alert alert-error">
                     @foreach ($errors->all() as $error)
                         <div>{{ $error }}</div>
                     @endforeach

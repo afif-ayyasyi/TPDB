@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
     <title>Detail Pesanan — TopUpZone</title>
 
     @if ($paymentClientKey && $canPay)
-        <script src="{{ $snapJsUrl }}" data-client-key="{{ $paymentClientKey }}"></script>
+    <script src="{{ $snapJsUrl }}" data-client-key="{{ $paymentClientKey }}"></script>
     @endif
 
     <style>
@@ -1041,74 +1042,85 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=6') }}">
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
+
 <body>
     @php
-        $orderStatus = strtolower((string) $order->status);
+    $orderStatus = strtolower((string) $order->status);
 
-        $statusLabels = [
-            'pending' => 'Menunggu',
-            'processing' => 'Diproses',
-            'completed' => 'Selesai',
-            'success' => 'Sukses',
-            'cancelled' => 'Dibatalkan',
-            'failed' => 'Gagal',
-            'rejected' => 'Ditolak',
-        ];
+    $statusLabels = [
+    'pending' => 'Menunggu',
+    'processing' => 'Diproses',
+    'completed' => 'Selesai',
+    'success' => 'Sukses',
+    'cancelled' => 'Dibatalkan',
+    'failed' => 'Gagal',
+    'rejected' => 'Ditolak',
+    ];
 
-        $statusLabel = $statusLabels[$orderStatus] ?? ucfirst(str_replace('_', ' ', $orderStatus));
+    $statusLabel = $statusLabels[$orderStatus] ?? ucfirst(str_replace('_', ' ', $orderStatus));
 
-        $statusClasses = [
-            'pending' => 'status-pending',
-            'processing' => 'status-processing',
-            'completed' => 'status-completed',
-            'success' => 'status-success',
-            'cancelled' => 'status-cancelled',
-            'failed' => 'status-failed',
-            'rejected' => 'status-rejected',
-        ];
+    $statusClasses = [
+    'pending' => 'status-pending',
+    'processing' => 'status-processing',
+    'completed' => 'status-completed',
+    'success' => 'status-success',
+    'cancelled' => 'status-cancelled',
+    'failed' => 'status-failed',
+    'rejected' => 'status-rejected',
+    ];
 
-        $statusClass = $statusClasses[$orderStatus] ?? 'status-other';
+    $statusClass = $statusClasses[$orderStatus] ?? 'status-other';
 
-        $statusMessages = [
-            'pending' => 'Pesanan sudah tercatat dan saat ini menunggu proses selanjutnya.',
-            'processing' => 'Pesanan sedang diproses. Periksa kembali informasi pesanan secara berkala.',
-            'completed' => 'Pesanan telah ditandai selesai oleh sistem.',
-            'success' => 'Pesanan telah ditandai sukses oleh sistem.',
-            'cancelled' => 'Pesanan ini telah ditandai dibatalkan.',
-            'failed' => 'Pesanan ini ditandai gagal. Periksa informasi lebih lanjut jika diperlukan.',
-            'rejected' => 'Pesanan ini telah ditolak.',
-        ];
+    $statusMessages = [
+    'pending' => 'Pesanan sudah tercatat dan saat ini menunggu proses selanjutnya.',
+    'processing' => 'Pesanan sedang diproses. Periksa kembali informasi pesanan secara berkala.',
+    'completed' => 'Pesanan telah ditandai selesai oleh sistem.',
+    'success' => 'Pesanan telah ditandai sukses oleh sistem.',
+    'cancelled' => 'Pesanan ini telah ditandai dibatalkan.',
+    'failed' => 'Pesanan ini ditandai gagal. Periksa informasi lebih lanjut jika diperlukan.',
+    'rejected' => 'Pesanan ini telah ditolak.',
+    ];
 
-        $statusMessage = $statusMessages[$orderStatus] ?? 'Status pesanan saat ini: ' . $statusLabel . '.';
+    $statusMessage = $statusMessages[$orderStatus] ?? 'Status pesanan saat ini: ' . $statusLabel . '.';
 
-        $paymentStatusLabels = [
-            'unpaid' => 'Belum dibayar',
-            'pending' => 'Menunggu pembayaran',
-            'paid' => 'Berhasil dibayar',
-            'failed' => 'Pembayaran gagal',
-            'cancelled' => 'Pembayaran dibatalkan',
-            'refunded' => 'Dana dikembalikan',
-            'partially_refunded' => 'Pengembalian sebagian',
-            'untracked' => 'Pembayaran tidak tersedia untuk pesanan lama',
-        ];
-        $paymentStatusLabel = $paymentStatusLabels[$order->payment_status] ?? ucfirst($order->payment_status);
+    $paymentStatusLabels = [
+    'unpaid' => 'Belum dibayar',
+    'pending' => 'Menunggu pembayaran',
+    'paid' => 'Berhasil dibayar',
+    'failed' => 'Pembayaran gagal',
+    'cancelled' => 'Pembayaran dibatalkan',
+    'refunded' => 'Dana dikembalikan',
+    'partially_refunded' => 'Pengembalian sebagian',
+    'untracked' => 'Pembayaran tidak tersedia untuk pesanan lama',
+    ];
+    $paymentStatusLabel = $paymentStatusLabels[$order->payment_status] ?? ucfirst($order->payment_status);
 
-        $gameImage = null;
+    $gameImage = null;
 
-        if ($order->game) {
-            foreach (['webp', 'jpg', 'jpeg', 'png'] as $extension) {
-                if (file_exists(public_path('images/games/' . $order->game->slug . '.' . $extension))) {
-                    $gameImage = asset('images/games/' . $order->game->slug . '.' . $extension);
-                    break;
-                }
-            }
-        }
+    if ($order->game) {
+    foreach (['webp', 'jpg', 'jpeg', 'png'] as $extension) {
+    if (file_exists(public_path('images/games/' . $order->game->slug . '.' . $extension))) {
+    $gameImage = asset('images/games/' . $order->game->slug . '.' . $extension);
+    break;
+    }
+    }
+    }
     @endphp
 
-    <div class="page-shell">
+    <div class="page-shell order-receipt-page">
         <main class="main-column">
+            <div class="print-header" aria-hidden="true">
+                <div class="print-brand">
+                    <strong>TopUpZone</strong>
+                    <span>Bukti Transaksi Top Up Game</span>
+                </div>
+                <div class="print-meta">
+                    <span>No. Pesanan: <strong>{{ $order->order_code }}</strong></span>
+                    <span>Tanggal: {{ $order->created_at?->format('d M Y, H:i') ?? '-' }}</span>
+                </div>
+            </div>
             <header class="topbar">
                 <a href="{{ route('home') }}" class="brand">
                     <span class="brand-mark">
@@ -1118,7 +1130,7 @@
                             <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                         </svg>
                     </span>
-                    <span class="brand-name">TopUp<span>Zone</span></span>
+                    <span class="brand-name">TopUp <span>Game Zone</span></span>
                 </a>
 
                 <nav class="top-nav" aria-label="Navigasi utama">
@@ -1169,7 +1181,7 @@
 
             <div class="content-layout">
                 <div class="left-column">
-                    <section class="card">
+                    <section class="card receipt-card">
                         <div class="card-heading">
                             <span class="section-kicker">Order receipt</span>
                             <h2>Ringkasan Pesanan</h2>
@@ -1188,11 +1200,11 @@
                                     <h2 class="confirmation-title">Pesanan berhasil dibuat!</h2>
                                     <p class="confirmation-description" data-payment-confirmation-message>
                                         @if ($order->payment_status === 'untracked')
-                                            Pesanan ini dibuat sebelum pembayaran online tersedia. Status pesanan tetap dapat dilihat di halaman ini.
+                                        Pesanan ini dibuat sebelum pembayaran online tersedia. Status pesanan tetap dapat dilihat di halaman ini.
                                         @elseif ($order->payment_status === 'paid')
-                                            Pembayaran telah diterima. Admin akan melanjutkan proses top up pesananmu.
+                                        Pembayaran telah diterima. Admin akan melanjutkan proses top up pesananmu.
                                         @else
-                                            Data pesananmu telah dicatat. Selesaikan pembayaran melalui Midtrans untuk melanjutkan proses top up.
+                                        Data pesananmu telah dicatat. Selesaikan pembayaran melalui Midtrans untuk melanjutkan proses top up.
                                         @endif
                                     </p>
                                 </div>
@@ -1240,10 +1252,10 @@
                                 </div>
 
                                 @if ($order->game_server_id)
-                                    <div class="detail-row">
-                                        <span class="detail-label">Server</span>
-                                        <span class="detail-value">{{ $order->game_server_id }}</span>
-                                    </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Server</span>
+                                    <span class="detail-value">{{ $order->game_server_id }}</span>
+                                </div>
                                 @endif
 
                                 <div class="detail-row">
@@ -1255,7 +1267,9 @@
 
                                 <div class="detail-row">
                                     <span class="detail-label">Status Pembayaran</span>
-                                    <span class="detail-value" data-payment-status-label aria-live="polite">{{ $paymentStatusLabel }}</span>
+                                    <span class="detail-value">
+                                        <span class="payment-pill payment-pill-{{ $order->payment_status }}" data-payment-status-label aria-live="polite">{{ $paymentStatusLabel }}</span>
+                                    </span>
                                 </div>
                             </div>
 
@@ -1266,37 +1280,38 @@
                         </div>
                     </section>
 
-                    <section class="card">
+                    <section class="card selected-game-card">
                         <div class="card-heading">
                             <span class="section-kicker">Game information</span>
                             <h2>Game yang Dipilih</h2>
                         </div>
 
                         <div class="confirmation-body">
-                            <div style="display:flex;align-items:center;gap:16px">
-                                <div style="display:grid;place-items:center;width:76px;height:76px;flex-shrink:0;overflow:hidden;border:1px solid rgba(115,174,255,.18);border-radius:17px;background:linear-gradient(145deg,#243d64,#101d34)">
-                                    @if ($gameImage)
-                                        <img src="{{ $gameImage }}" alt="{{ $order->game?->name ?? 'Game' }}" style="width:100%;height:100%;object-fit:cover">
-                                    @else
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#8bc0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px">
+                            <div class="selected-game-row">
+                                <div class="selected-game-info">
+                                    <div class="selected-game-thumb">
+                                        @if ($gameImage)
+                                        <img src="{{ $gameImage }}" alt="{{ $order->game?->name ?? 'Game' }}">
+                                        @else
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M6 11h4m-2-2v4"></path>
                                             <path d="M15 10h.01M18 13h.01"></path>
                                             <path d="M7 6h10a4 4 0 0 1 3.9 3.1l1 5a3 3 0 0 1-5.2 2.6L14.5 14h-5l-2.2 2.7a3 3 0 0 1-5.2-2.6l1-5A4 4 0 0 1 7 6Z"></path>
                                         </svg>
-                                    @endif
+                                        @endif
+                                    </div>
+
+                                    <div class="selected-game-copy">
+                                        <span class="section-kicker">Selected game</span>
+                                        <h3>{{ $order->game?->name ?? 'Game' }}</h3>
+                                        <p class="selected-game-meta">
+                                            {{ $order->package_name }} · {{ number_format((float) $order->quantity, 0, ',', '.') }} unit
+                                        </p>
+                                    </div>
                                 </div>
 
-                                <div style="min-width:0">
-                                    <span class="section-kicker">Selected game</span>
-                                    <h3 style="margin:0 0 7px;font-size:16px;overflow-wrap:anywhere">{{ $order->game?->name ?? 'Game' }}</h3>
-                                    <p style="margin:0;color:#93a6c3;font-size:11px;line-height:1.8">
-                                        {{ $order->package_name }} · {{ number_format((float) $order->quantity, 0, ',', '.') }} unit
-                                    </p>
-                                </div>
-                            </div>
-
-                            @if ($order->game)
-                                <div class="actions">
+                                @if ($order->game)
+                                <div class="actions selected-game-actions">
                                     <a href="{{ route('topup.show', ['game' => $order->game->slug]) }}" class="action-button action-secondary">
                                         Pesan Paket Lain
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1304,7 +1319,8 @@
                                         </svg>
                                     </a>
                                 </div>
-                            @endif
+                                @endif
+                            </div>
                         </div>
                     </section>
                 </div>
@@ -1316,32 +1332,31 @@
                             <p>Status: <strong data-payment-status-label aria-live="polite">{{ $paymentStatusLabel }}</strong></p>
 
                             @if (session('payment_error'))
-                                <p class="payment-error" role="alert">{{ session('payment_error') }}</p>
+                            <p class="payment-error" role="alert">{{ session('payment_error') }}</p>
                             @endif
 
                             @if ($canPay && $midtransConfigured)
-                                <div id="paymentActions">
+                            <div id="paymentActions">
                                 @if ($order->midtrans_snap_token)
-                                    <button
-                                        type="button"
-                                        class="action-button action-primary payment-button"
-                                        id="payNowButton"
-                                        data-snap-token="{{ $order->midtrans_snap_token }}"
-                                    >
-                                        Bayar Sekarang
-                                    </button>
+                                <button
+                                    type="button"
+                                    class="action-button action-primary payment-button"
+                                    id="payNowButton"
+                                    data-snap-token="{{ $order->midtrans_snap_token }}">
+                                    Bayar Sekarang
+                                </button>
                                 @else
-                                    <form action="{{ route('topup.payment.start', ['order' => $order->order_code]) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="action-button action-primary payment-button">
-                                            Lanjutkan Pembayaran
-                                        </button>
-                                    </form>
+                                <form action="{{ route('topup.payment.start', ['order' => $order->order_code]) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="action-button action-primary payment-button">
+                                        Lanjutkan Pembayaran
+                                    </button>
+                                </form>
                                 @endif
-                                </div>
-                                <p>Pembayaran aman diproses melalui halaman Midtrans. Jangan tutup halaman sebelum memilih metode pembayaran.</p>
+                            </div>
+                            <p>Pembayaran aman diproses melalui halaman Midtrans. Jangan tutup halaman sebelum memilih metode pembayaran.</p>
                             @elseif ($canPay)
-                                <p>Pembayaran online belum tersedia. Silakan hubungi admin untuk bantuan.</p>
+                            <p>Pembayaran online belum tersedia. Silakan hubungi admin untuk bantuan.</p>
                             @endif
                         </div>
 
@@ -1451,15 +1466,28 @@
         </main>
     </div>
 
+    @php
+        $orderPageConfig = [
+            'openMidtransSnap' => (bool) $openMidtransSnap,
+            'paymentConfirmUrl' => route('topup.payment.confirm', ['order' => $order->order_code]),
+            'statusUrl' => route('topup.status', ['order' => $order->order_code]),
+            'homeUrl' => route('home'),
+            'orderStatus' => $order->status,
+            'paymentStatus' => $order->payment_status,
+        ];
+    @endphp
+    <script type="application/json" id="orderPageConfig">
+        @json($orderPageConfig)
+    </script>
     <script>
         const printButtons = [
             document.getElementById('printButton'),
             document.getElementById('printButtonBottom')
         ];
 
-        printButtons.forEach(function (button) {
+        printButtons.forEach(function(button) {
             if (button) {
-                button.addEventListener('click', function () {
+                button.addEventListener('click', function() {
                     window.print();
                 });
             }
@@ -1468,12 +1496,13 @@
         const copyButton = document.getElementById('copyButton');
         const copyLabel = document.getElementById('copyLabel');
 
-        copyButton.addEventListener('click', async function () {
+        copyButton.addEventListener('click', async function() {
             const code = copyButton.dataset.code;
 
             try {
                 await navigator.clipboard.writeText(code);
                 copyLabel.textContent = 'Tersalin!';
+                copyButton.classList.add('copied');
             } catch (error) {
                 const temporaryInput = document.createElement('textarea');
                 temporaryInput.value = code;
@@ -1486,18 +1515,21 @@
                 temporaryInput.remove();
 
                 copyLabel.textContent = copied ? 'Tersalin!' : 'Salin Manual';
+                copyButton.classList.toggle('copied', copied);
             }
 
-            window.setTimeout(function () {
+            window.setTimeout(function() {
                 copyLabel.textContent = 'Salin Kode';
+                copyButton.classList.remove('copied');
             }, 2000);
         });
 
+        const pageConfig = JSON.parse(document.getElementById('orderPageConfig').textContent);
         const payNowButton = document.getElementById('payNowButton');
-        const openMidtransSnap = {{ $openMidtransSnap ? 'true' : 'false' }};
-        const paymentConfirmUrl = @json(route('topup.payment.confirm', ['order' => $order->order_code]));
-        const statusUrl = @json(route('topup.status', ['order' => $order->order_code]));
-        const homeUrl = @json(route('home'));
+        const openMidtransSnap = pageConfig.openMidtransSnap;
+        const paymentConfirmUrl = pageConfig.paymentConfirmUrl;
+        const statusUrl = pageConfig.statusUrl;
+        const homeUrl = pageConfig.homeUrl;
         const orderStatusLabels = {
             pending: 'Menunggu',
             processing: 'Diproses',
@@ -1536,16 +1568,16 @@
         const completionTimeline = document.querySelector('[data-order-completion-timeline]');
         const completionTimelineMessage = document.querySelector('[data-order-completion-message]');
         const paymentActions = document.getElementById('paymentActions');
-        let currentOrderStatus = @json($order->status);
-        let currentPaymentStatus = @json($order->payment_status);
+        let currentOrderStatus = pageConfig.orderStatus;
+        let currentPaymentStatus = pageConfig.paymentStatus;
 
-        const updateOrderStatus = function (status) {
+        const updateOrderStatus = function(status) {
             const label = orderStatusLabels[status] || status.replaceAll('_', ' ');
-            const statusClass = ['pending', 'processing', 'completed', 'success', 'cancelled', 'failed', 'rejected'].includes(status)
-                ? 'status-' + status
-                : 'status-other';
+            const statusClass = ['pending', 'processing', 'completed', 'success', 'cancelled', 'failed', 'rejected'].includes(status) ?
+                'status-' + status :
+                'status-other';
 
-            orderStatusBadges.forEach(function (badge) {
+            orderStatusBadges.forEach(function(badge) {
                 badge.textContent = label;
                 badge.className = 'status-badge ' + statusClass;
             });
@@ -1563,11 +1595,11 @@
             }
 
             if (processingTimelineMessage) {
-                processingTimelineMessage.textContent = isProcessing
-                    ? 'Pesanan sudah memasuki tahap pemrosesan.'
-                    : status === 'pending'
-                        ? 'Pesanan menunggu proses selanjutnya.'
-                        : 'Status mengikuti informasi pesanan saat ini.';
+                processingTimelineMessage.textContent = isProcessing ?
+                    'Pesanan sudah memasuki tahap pemrosesan.' :
+                    status === 'pending' ?
+                    'Pesanan menunggu proses selanjutnya.' :
+                    'Status mengikuti informasi pesanan saat ini.';
             }
 
             if (completionTimeline) {
@@ -1575,23 +1607,26 @@
             }
 
             if (completionTimelineMessage) {
-                completionTimelineMessage.textContent = isComplete
-                    ? 'Pesanan telah ditandai selesai.'
-                    : 'Tahap ini belum ditandai selesai.';
+                completionTimelineMessage.textContent = isComplete ?
+                    'Pesanan telah ditandai selesai.' :
+                    'Tahap ini belum ditandai selesai.';
             }
         };
 
-        const updatePaymentStatus = function (status) {
+        const updatePaymentStatus = function(status) {
             const label = paymentStatusLabels[status] || status.replaceAll('_', ' ');
 
-            paymentStatusLabelsOnPage.forEach(function (element) {
+            paymentStatusLabelsOnPage.forEach(function(element) {
                 element.textContent = label;
+                if (element.classList.contains('payment-pill')) {
+                    element.className = 'payment-pill payment-pill-' + status;
+                }
             });
 
             if (paymentConfirmationMessage && terminalPaymentStatuses.includes(status)) {
-                paymentConfirmationMessage.textContent = status === 'paid'
-                    ? 'Pembayaran telah diterima dan status pesanan diperbarui otomatis.'
-                    : 'Status pembayaran pesananmu: ' + label + '.';
+                paymentConfirmationMessage.textContent = status === 'paid' ?
+                    'Pembayaran telah diterima dan status pesanan diperbarui otomatis.' :
+                    'Status pembayaran pesananmu: ' + label + '.';
             }
 
             if (paymentActions && terminalPaymentStatuses.includes(status)) {
@@ -1599,7 +1634,7 @@
             }
         };
 
-        const pollOrderStatus = async function () {
+        const pollOrderStatus = async function() {
             if (terminalPaymentStatuses.includes(currentPaymentStatus)) {
                 return;
             }
@@ -1608,7 +1643,9 @@
                 const response = await fetch(statusUrl, {
                     credentials: 'same-origin',
                     cache: 'no-store',
-                    headers: { 'Accept': 'application/json' }
+                    headers: {
+                        'Accept': 'application/json'
+                    }
                 });
 
                 if (!response.ok) {
@@ -1632,14 +1669,14 @@
         };
 
         if (!terminalPaymentStatuses.includes(currentPaymentStatus)) {
-            window.setInterval(function () {
+            window.setInterval(function() {
                 if (!document.hidden) {
                     pollOrderStatus();
                 }
             }, 10000);
         }
 
-        const returnHomeAfterPayment = async function () {
+        const returnHomeAfterPayment = async function() {
             try {
                 const response = await fetch(paymentConfirmUrl, {
                     method: 'POST',
@@ -1662,20 +1699,20 @@
         };
 
         if (payNowButton) {
-            const openSnapCheckout = function () {
+            const openSnapCheckout = function() {
                 if (!window.snap) {
                     window.alert('Halaman pembayaran belum siap. Muat ulang halaman lalu coba kembali.');
                     return;
                 }
 
                 window.snap.pay(payNowButton.dataset.snapToken, {
-                    onSuccess: function () {
+                    onSuccess: function() {
                         returnHomeAfterPayment();
                     },
-                    onPending: function () {
+                    onPending: function() {
                         window.location.reload();
                     },
-                    onError: function () {
+                    onError: function() {
                         window.alert('Pembayaran belum berhasil diproses. Silakan coba kembali.');
                     }
                 });
@@ -1689,4 +1726,5 @@
         }
     </script>
 </body>
+
 </html>

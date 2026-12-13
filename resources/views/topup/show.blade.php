@@ -8,8 +8,10 @@
         }
     }
 
-    $selectedPackageId = old('topup_package_id', $packages->first()?->id);
-    $selectedPackage = $packages->firstWhere('id', $selectedPackageId);
+    $availablePackages = $packages->where('stock', '>', 0);
+    $selectedPackage = $availablePackages->firstWhere('id', old('topup_package_id'))
+        ?? $availablePackages->first();
+    $selectedPackageId = $selectedPackage?->id;
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -485,6 +487,17 @@
             border-color: #3984ff;
             background: linear-gradient(145deg, rgba(57, 132, 255, .16), rgba(12, 25, 45, .9));
             box-shadow: inset 0 0 0 1px rgba(57, 132, 255, .12);
+        }
+
+        .package-option.sold-out {
+            cursor: not-allowed;
+            opacity: .62;
+        }
+
+        .package-option.sold-out:hover {
+            border-color: rgba(160, 188, 232, .13);
+            background: rgba(8, 17, 31, .72);
+            transform: none;
         }
 
         .package-option input {
@@ -1137,7 +1150,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=6') }}">
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     <div class="page-shell">
@@ -1151,7 +1164,7 @@
                             <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                         </svg>
                     </span>
-                    <span class="brand-name">TopUp<span>Zone</span></span>
+                    <span class="brand-name">TopUp <span>Game Zone</span></span>
                 </a>
 
                 <nav class="top-nav" aria-label="Navigasi utama">
@@ -1295,7 +1308,8 @@
                                 @if ($packages->isNotEmpty())
                                     <div class="package-grid">
                                         @foreach ($packages as $package)
-                                            <label class="package-option {{ (string) $selectedPackageId === (string) $package->id ? 'selected' : '' }}">
+                                            @php($isOutOfStock = $package->stock < 1)
+                                            <label class="package-option {{ $isOutOfStock ? 'sold-out' : '' }} {{ (string) $selectedPackageId === (string) $package->id ? 'selected' : '' }}">
                                                 <input
                                                     type="radio"
                                                     name="topup_package_id"
@@ -1304,6 +1318,7 @@
                                                     data-quantity="{{ $package->quantity }}"
                                                     data-price="{{ $package->price }}"
                                                     {{ (string) $selectedPackageId === (string) $package->id ? 'checked' : '' }}
+                                                    {{ $isOutOfStock ? 'disabled' : '' }}
                                                     required
                                                 >
 
@@ -1318,7 +1333,9 @@
                                                 </div>
 
                                                 <span class="package-name">{{ $package->name }}</span>
-                                                <span class="package-quantity">{{ number_format((float) $package->quantity, 0, ',', '.') }} unit</span>
+                                                <span class="package-quantity">Nominal: {{ number_format((float) $package->quantity, 0, ',', '.') }} unit</span>
+                                                <span class="package-quantity">Jumlah pembelian: 1 unit</span>
+                                                <span class="package-quantity">{{ $isOutOfStock ? 'Stok habis' : 'Stok tersedia: ' . number_format((float) $package->stock, 0, ',', '.') . ' unit' }}</span>
                                                 <span class="package-price">Rp{{ number_format((float) $package->price, 0, ',', '.') }}</span>
                                             </label>
                                         @endforeach
@@ -1326,7 +1343,7 @@
 
                                     <div class="package-note">
                                         <span>ⓘ</span>
-                                        <div>Pilih salah satu paket. Nama paket, nominal, dan total harga pada ringkasan akan diperbarui secara otomatis.</div>
+                                        <div>Setiap pesanan memakai 1 unit stok. Stok berkurang saat pesanan dibuat dan dikembalikan jika pembayaran gagal atau kedaluwarsa.</div>
                                     </div>
                                 @else
                                     <div class="empty-packages">
@@ -1393,6 +1410,10 @@
                                     <strong id="summaryPackageName">{{ $selectedPackage?->name ?? 'Belum dipilih' }}</strong>
                                 </div>
                                 <div class="summary-line">
+                                    <span>Jumlah pembelian</span>
+                                    <strong>1 unit</strong>
+                                </div>
+                                <div class="summary-line">
                                     <span>Nominal</span>
                                     <strong id="summaryQuantity">{{ $selectedPackage ? number_format((float) $selectedPackage->quantity, 0, ',', '.') . ' unit' : '—' }}</strong>
                                 </div>
@@ -1403,7 +1424,7 @@
                                 <strong id="summaryPrice">Rp{{ number_format((float) ($selectedPackage?->price ?? 0), 0, ',', '.') }}</strong>
                             </div>
 
-                            <button type="submit" class="submit-button" id="submitButton" {{ $packages->isEmpty() ? 'disabled' : '' }}>
+                            <button type="submit" class="submit-button" id="submitButton" {{ $availablePackages->isEmpty() ? 'disabled' : '' }}>
                                 Buat Pesanan
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h14m-7-7 7 7-7 7"></path>

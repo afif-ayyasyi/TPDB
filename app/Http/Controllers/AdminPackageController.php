@@ -76,6 +76,7 @@ class AdminPackageController extends Controller
                     )),
             ],
             'quantity' => ['required', 'integer', 'min:1'],
+            'stock' => ['required', 'integer', 'min:0'],
             'price' => ['required', 'integer', 'min:1'],
             'is_active' => ['required', 'boolean'],
         ]);
@@ -84,6 +85,7 @@ class AdminPackageController extends Controller
             'game_id' => $validated['game_id'],
             'name' => $validated['name'],
             'quantity' => $validated['quantity'],
+            'stock' => $validated['stock'],
             'price' => $validated['price'],
             'is_active' => $request->boolean('is_active'),
         ]);
@@ -140,6 +142,7 @@ class AdminPackageController extends Controller
                     ->ignore($topupPackage->id),
             ],
             'quantity' => ['required', 'integer', 'min:1'],
+            'stock' => ['required', 'integer', 'min:0'],
             'price' => ['required', 'integer', 'min:1'],
             'is_active' => ['required', 'boolean'],
         ]);
@@ -148,6 +151,7 @@ class AdminPackageController extends Controller
             'game_id' => $validated['game_id'],
             'name' => $validated['name'],
             'quantity' => $validated['quantity'],
+            'stock' => $validated['stock'],
             'price' => $validated['price'],
             'is_active' => $request->boolean('is_active'),
         ]);

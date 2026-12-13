@@ -1,10 +1,10 @@
 :root {
     color-scheme: light;
     --tz-ink: #171717;
-    --tz-muted: #707070;
-    --tz-paper: #f5f5f4;
+    --tz-muted: #525252;
+    --tz-paper: #f7f6f4;
     --tz-surface: #fff;
-    --tz-line: #e5e5e5;
+    --tz-line: #e2e0dc;
     --tz-red: #e53a35;
     --tz-red-dark: #c62828;
     --tz-radius: 14px;
@@ -17,8 +17,8 @@
     --text: var(--tz-ink);
     --muted: var(--tz-muted);
     --border: var(--tz-line);
-    --green: #23804d;
-    --red: #c62828;
+    --green: #166534;
+    --red: #b91c1c;
 }
 
 * {
@@ -141,23 +141,47 @@ textarea {
 }
 
 .top-nav a,
-.mobile-nav a,
-.header-link,
-.login-link {
+.mobile-nav a {
     position: relative;
     padding: 10px 0 !important;
-    color: #626262 !important;
-    font-size: 12px !important;
+    color: #3f3f3f !important;
+    font-size: 13px !important;
     font-weight: 700 !important;
     white-space: nowrap;
 }
 
+.header-link,
+.login-link,
+.top-button {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    border: 1px solid #d4d2ce !important;
+    border-radius: 7px !important;
+    color: var(--tz-ink) !important;
+    background: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    white-space: nowrap;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
 .top-nav a:hover,
 .top-nav a.active,
-.mobile-nav a:hover,
-.header-link:hover,
-.login-link:hover {
+.mobile-nav a:hover {
     color: var(--tz-ink) !important;
+}
+
+.header-link:hover,
+.login-link:hover,
+.top-button:hover {
+    border-color: var(--tz-ink) !important;
+    color: var(--tz-ink) !important;
+    background: #f2f1ef !important;
 }
 
 .top-nav a.active::after {
@@ -223,7 +247,7 @@ textarea {
     padding: 10px 11px;
     border-radius: 6px;
     color: var(--tz-ink);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -251,7 +275,7 @@ textarea {
     color: #fff !important;
     background: var(--tz-ink) !important;
     box-shadow: none !important;
-    font-size: 11px !important;
+    font-size: 13px !important;
     font-weight: 750 !important;
 }
 
@@ -313,14 +337,14 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 10px !important;
-    border: 1px solid rgba(255,255,255,.2) !important;
+    padding: 7px 11px !important;
+    border: 1px solid rgba(255,255,255,.26) !important;
     border-radius: 4px !important;
-    color: #f4a19e !important;
-    background: rgba(255,255,255,.06) !important;
-    font-size: 9px !important;
+    color: #ffc2be !important;
+    background: rgba(255,255,255,.08) !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
-    letter-spacing: 1.3px !important;
+    letter-spacing: 1.1px !important;
 }
 
 .eyebrow span,
@@ -354,9 +378,9 @@ textarea {
 .hero p {
     max-width: 535px !important;
     margin: 0 !important;
-    color: #c8c8c8 !important;
-    font-size: 14px !important;
-    line-height: 1.8 !important;
+    color: #e6e4e2 !important;
+    font-size: 15px !important;
+    line-height: 1.75 !important;
 }
 
 .hero-buttons {
@@ -374,7 +398,8 @@ textarea {
 }
 
 .hero-point {
-    color: #dedede !important;
+    color: #f0efed !important;
+    font-size: 13px !important;
 }
 
 .point-check {
@@ -434,7 +459,8 @@ textarea {
 }
 
 .showcase-caption span {
-    color: #aaa !important;
+    color: #d6cfcd !important;
+    font-size: 11px !important;
 }
 
 .showcase-caption strong {
@@ -500,7 +526,7 @@ textarea {
     align-items: center;
     gap: 9px;
     color: var(--tz-muted) !important;
-    font-size: 11px !important;
+    font-size: 13px !important;
 }
 
 .breadcrumb a:hover,
@@ -523,27 +549,36 @@ textarea {
 .section-kicker {
     display: block;
     margin-bottom: 8px;
-    color: var(--tz-red) !important;
-    font-size: 10px !important;
+    color: var(--tz-red-dark) !important;
+    font-size: 11px !important;
     font-weight: 850 !important;
-    letter-spacing: 1.4px !important;
+    letter-spacing: 1.2px !important;
 }
 
 .section-heading h2,
 .card-heading h2,
 .preview-heading h2,
+.summary-heading h2,
 .form-heading h1,
 .form-heading h2 {
     margin: 0;
     color: var(--tz-ink) !important;
     font-size: clamp(23px, 3vw, 34px) !important;
     font-weight: 800 !important;
-    letter-spacing: -1.2px !important;
+    letter-spacing: -1.1px !important;
+}
+
+.card-heading h2,
+.preview-heading h2,
+.summary-heading h2 {
+    font-size: 20px !important;
+    letter-spacing: -.4px !important;
 }
 
 .section-heading p,
 .card-heading p,
 .preview-heading p,
+.summary-heading p,
 .form-heading p,
 .game-description,
 .field-hint,
@@ -552,6 +587,15 @@ textarea {
 .footer,
 .footer p {
     color: var(--tz-muted) !important;
+}
+
+.section-heading p,
+.card-heading p,
+.preview-heading p,
+.summary-heading p,
+.form-heading p {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
 }
 
 .quick-info,
@@ -612,11 +656,25 @@ textarea {
     color: var(--tz-ink) !important;
 }
 
+.info-text strong {
+    font-size: 14px !important;
+}
+
 .info-text span,
 .stat-label,
 .game-card-footer > span,
 .step-card p {
     color: var(--tz-muted) !important;
+}
+
+.info-text span {
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+}
+
+.stat-label {
+    font-size: 12px !important;
+    font-weight: 650 !important;
 }
 
 .step-number {
@@ -702,12 +760,17 @@ textarea {
 }
 
 .game-card h3 {
-    font-size: 15px !important;
+    font-size: 16px !important;
     letter-spacing: -.25px !important;
 }
 
 .game-description {
-    font-size: 11px !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+}
+
+.game-card-footer > span {
+    font-size: 12px !important;
 }
 
 .game-card-footer,
@@ -748,12 +811,20 @@ textarea {
 .secondary-btn,
 .action-secondary,
 .button-secondary,
-.back-home,
-.header-link {
-    border: 1px solid var(--tz-line) !important;
+.back-home {
+    border: 1px solid #d4d2ce !important;
     border-radius: 7px !important;
     color: var(--tz-ink) !important;
     background: #fff !important;
+}
+
+.secondary-btn:hover,
+.action-secondary:hover,
+.button-secondary:hover,
+.back-home:hover {
+    border-color: var(--tz-ink) !important;
+    color: var(--tz-ink) !important;
+    background: #f2f1ef !important;
 }
 
 .hero .secondary-btn {
@@ -774,18 +845,20 @@ textarea {
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 select,
 textarea {
-    border-color: #d7d7d7 !important;
+    border-color: #cfcdc8 !important;
     border-radius: 7px !important;
     color: var(--tz-ink) !important;
     background-color: #fff !important;
     box-shadow: none !important;
+    font-size: 13px !important;
 }
 
 input::placeholder,
 textarea::placeholder,
 .control::placeholder,
 .field-input::placeholder {
-    color: #969696 !important;
+    color: #6b6b6b !important;
+    opacity: 1 !important;
 }
 
 input:focus,
@@ -804,7 +877,16 @@ label.field-label,
 .detail-label,
 .info-label,
 .form-label {
-    color: #555 !important;
+    color: #262626 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.order-code-label,
+.detail-label,
+.info-label {
+    color: #525252 !important;
+    font-weight: 600 !important;
 }
 
 .control,
@@ -856,10 +938,10 @@ label.field-label,
 .guide-card,
 .filter-empty,
 .empty-state {
-    border-color: #ebebeb !important;
+    border-color: #e2e0dc !important;
     border-radius: 10px !important;
-    color: #626262 !important;
-    background: #f8f8f8 !important;
+    color: #3f3f3f !important;
+    background: #f7f6f4 !important;
 }
 
 .card-heading {
@@ -977,16 +1059,16 @@ tbody tr:hover {
 .alert,
 .validation-alert,
 .field-error {
-    color: #9c3333 !important;
-    border-color: #f0cccc !important;
-    background: #fff4f2 !important;
+    color: #991b1b !important;
+    border-color: #fecaca !important;
+    background: #fef2f2 !important;
 }
 
 .success-alert,
 .alert-success {
-    color: #28643c !important;
-    border-color: #c9e2cd !important;
-    background: #f0f8ef !important;
+    color: #166534 !important;
+    border-color: #bbf7d0 !important;
+    background: #f0fdf4 !important;
 }
 
 @media (max-width: 900px) {
@@ -1434,11 +1516,12 @@ tbody tr:hover {
 
 .home-page .step-card h3 {
     margin-bottom: 6px !important;
-    font-size: 13px !important;
+    font-size: 15px !important;
 }
 
 .home-page .step-card p {
-    font-size: 10px !important;
+    color: #4d4d4d !important;
+    font-size: 13px !important;
     line-height: 1.65 !important;
 }
 
@@ -1766,8 +1849,7 @@ body {
 
 .home-page .hero {
     min-height: 350px !important;
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr) !important;
-    gap: clamp(24px, 4vw, 56px) !important;
+    justify-content: flex-start !important;
     padding: clamp(28px, 4vw, 56px) !important;
     border: 1px solid #302625 !important;
     border-radius: 16px !important;
@@ -1780,7 +1862,7 @@ body {
 }
 
 .home-page .hero h1 {
-    max-width: 670px !important;
+    max-width: 950px !important;
     font-size: clamp(38px, 4.5vw, 58px) !important;
     font-weight: 780 !important;
     line-height: 1.08 !important;
@@ -1789,7 +1871,8 @@ body {
 
 .home-page .hero-copy {
     flex: 1 1 0;
-    max-width: 680px;
+    width: 100%;
+    max-width: none;
 }
 
 .home-page .hero h1 span {
@@ -1807,6 +1890,24 @@ body {
     width: auto !important;
     min-width: 0 !important;
     min-height: 270px !important;
+}
+
+.home-page .brand-showcase {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    padding: 8px;
+    overflow: hidden;
+    border: 2px solid var(--tz-red);
+    border-radius: 18px;
+    background: #050505;
+    box-shadow: 0 0 0 4px rgba(229,58,53,.14), 0 18px 48px rgba(0,0,0,.25);
+}
+
+.home-page .brand-showcase img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .home-page .showcase-card {
@@ -2386,12 +2487,20 @@ body {
     color: #403832 !important;
 }
 
-.admin-panel .alert,
-.admin-panel .alert-error {
-    border-color: #ebc7bd !important;
+.admin-panel .alert {
+    border-color: #bbf7d0 !important;
     border-radius: 9px !important;
-    color: #8d3926 !important;
-    background: #fff4f0 !important;
+    color: #166534 !important;
+    background: #f0fdf4 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .alert-error {
+    border-color: #fecaca !important;
+    border-radius: 9px !important;
+    color: #991b1b !important;
+    background: #fef2f2 !important;
+    font-size: 13px !important;
 }
 
 body.admin-auth {
@@ -2581,6 +2690,10 @@ body.admin-auth {
         min-height: 140px;
     }
 
+    .home-page .brand-showcase {
+        width: min(100%, 260px);
+    }
+
     .home-page .quick-info {
         grid-template-columns: 1fr !important;
     }
@@ -2609,6 +2722,1858 @@ body.admin-auth {
 
 .admin-panel input::placeholder,
 .admin-panel textarea::placeholder {
-    color: #766960 !important;
+    color: #5e554e !important;
     opacity: 1 !important;
+}
+
+/* ==========================================================================
+   Global Contrast, Readability & Light-Theme Completeness
+   ========================================================================== */
+
+/* Shared Footer */
+.footer {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+}
+
+.footer-brand {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+.footer-brand strong {
+    color: var(--tz-ink) !important;
+    font-size: 14px !important;
+}
+
+.footer-links a {
+    color: #3f3f3f !important;
+    font-size: 13px !important;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    color: var(--tz-red-dark) !important;
+}
+
+/* Shared Status Badges (Public, Customer, Admin) */
+.status,
+.status-badge {
+    font-size: 11.5px !important;
+    font-weight: 750 !important;
+    padding: 6px 11px !important;
+}
+
+.status-pending {
+    color: #92400e !important;
+    border-color: #fcd34d !important;
+    background: #fef3c7 !important;
+}
+
+.status-processing {
+    color: #1e40af !important;
+    border-color: #93c5fd !important;
+    background: #dbeafe !important;
+}
+
+.status-completed,
+.status-success,
+.status-active {
+    color: #166534 !important;
+    border-color: #86efac !important;
+    background: #dcfce7 !important;
+}
+
+.status-inactive {
+    color: #9a3412 !important;
+    border-color: #fdba74 !important;
+    background: #ffedd5 !important;
+}
+
+.status-cancelled,
+.status-failed,
+.status-rejected {
+    color: #991b1b !important;
+    border-color: #fca5a5 !important;
+    background: #fee2e2 !important;
+}
+
+.status-other {
+    color: #374151 !important;
+    border-color: #d1d5db !important;
+    background: #f3f4f6 !important;
+}
+
+/* Home Page */
+.home-page .hero-description {
+    color: #e6e4e2 !important;
+    font-size: 15px !important;
+}
+
+.home-page .game-count {
+    color: var(--tz-ink) !important;
+    background: #fff !important;
+    font-size: 12.5px !important;
+}
+
+.home-page .catalog-label {
+    font-size: 14px !important;
+}
+
+.home-page .search-box svg {
+    color: #525252 !important;
+}
+
+.home-page .search-box input,
+.home-page .sort-select,
+.home-page .search-button {
+    font-size: 13px !important;
+}
+
+.home-page .game-button {
+    font-size: 12.5px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+}
+
+.home-page .empty-icon {
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+    border: 1px solid #f0d7d6 !important;
+}
+
+.home-page .empty-state h3 {
+    color: var(--tz-ink) !important;
+    font-size: 18px !important;
+}
+
+.home-page .empty-state p {
+    color: #4d4d4d !important;
+    font-size: 13.5px !important;
+}
+
+.payment-notice {
+    border: 1px solid #86efac !important;
+    color: #14532d !important;
+    background: #ecfdf5 !important;
+    font-size: 13.5px !important;
+}
+
+.payment-notice-pending {
+    border-color: #fcd34d !important;
+    color: #78350f !important;
+    background: #fffbeb !important;
+}
+
+.payment-notice a {
+    color: #171717 !important;
+    font-weight: 800 !important;
+}
+
+/* TopUp Show Page */
+.optional-label {
+    color: #525252 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.field-help {
+    color: #525252 !important;
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+}
+
+.field-error {
+    font-size: 12px !important;
+    padding: 8px 11px;
+    border-radius: 8px;
+}
+
+.package-name {
+    font-size: 14px !important;
+}
+
+.package-quantity {
+    color: #4d4d4d !important;
+    font-size: 12.5px !important;
+}
+
+.package-price {
+    font-size: 15px !important;
+}
+
+.package-note {
+    font-size: 12.5px !important;
+    color: #3f3f3f !important;
+}
+
+.package-note span {
+    color: var(--tz-red-dark) !important;
+}
+
+.empty-packages svg {
+    color: var(--tz-red) !important;
+}
+
+.empty-packages h3 {
+    color: var(--tz-ink) !important;
+    font-size: 16px !important;
+}
+
+.empty-packages p {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+}
+
+.summary-card {
+    background: #fff !important;
+}
+
+.summary-symbol {
+    border: 1px solid #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.summary-game {
+    border: 1px solid #e5e5e5 !important;
+    background: #f7f6f4 !important;
+}
+
+.summary-game-image {
+    border-color: #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.summary-game-info strong {
+    color: var(--tz-ink) !important;
+    font-size: 14px !important;
+}
+
+.summary-game-info span {
+    color: #525252 !important;
+    font-size: 12px !important;
+}
+
+.summary-line {
+    font-size: 13px !important;
+}
+
+.summary-line > span:first-child {
+    color: #525252 !important;
+}
+
+.summary-line strong {
+    color: var(--tz-ink) !important;
+    font-size: 13px !important;
+}
+
+.summary-total {
+    border-top-color: #d4d2ce !important;
+}
+
+.summary-total span {
+    color: #262626 !important;
+    font-size: 14px !important;
+}
+
+.summary-total strong {
+    color: var(--tz-red-dark) !important;
+}
+
+.submit-button {
+    font-size: 13.5px !important;
+}
+
+.secure-note {
+    color: #4d4d4d !important;
+    font-size: 12px !important;
+}
+
+.secure-note svg {
+    color: #15803d !important;
+}
+
+.summary-warning {
+    color: #3f3f3f !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+}
+
+.summary-warning strong {
+    color: var(--tz-ink) !important;
+}
+
+.benefit-heading {
+    color: var(--tz-ink) !important;
+    font-size: 15px !important;
+}
+
+.benefit-icon {
+    border: 1px solid #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.benefit-item strong {
+    color: var(--tz-ink) !important;
+    font-size: 13.5px !important;
+}
+
+.benefit-item p {
+    color: #4d4d4d !important;
+    font-size: 12.5px !important;
+    line-height: 1.65 !important;
+}
+
+/* TopUp Success / Order Detail Page */
+.confirmation-icon {
+    border-color: #bbf7d0 !important;
+    color: #15803d !important;
+    background: #ecfdf5 !important;
+}
+
+.confirmation-title {
+    color: var(--tz-ink) !important;
+    font-size: 19px !important;
+}
+
+.confirmation-description {
+    color: #4d4d4d !important;
+    font-size: 13.5px !important;
+    line-height: 1.7 !important;
+}
+
+.code-box {
+    border: 1px solid #dcd9d3 !important;
+    background: #f7f6f4 !important;
+}
+
+.code-label {
+    color: #525252 !important;
+    font-size: 12px !important;
+}
+
+.copy-button {
+    border: 1px solid #d4d2ce !important;
+    color: var(--tz-ink) !important;
+    background: #fff !important;
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+}
+
+.copy-button:hover {
+    border-color: var(--tz-ink) !important;
+    color: var(--tz-ink) !important;
+    background: #f0efed !important;
+}
+
+.order-code {
+    color: var(--tz-ink) !important;
+}
+
+.order-date {
+    color: #525252 !important;
+    font-size: 12px !important;
+}
+
+.detail-row {
+    border-bottom-color: #e5e5e5 !important;
+}
+
+.detail-label,
+.detail-value {
+    font-size: 13px !important;
+}
+
+.total-row {
+    border-color: #f3d0ce !important;
+    background: #fff5f4 !important;
+}
+
+.total-row span {
+    color: #262626 !important;
+    font-size: 14px !important;
+}
+
+.total-row strong {
+    color: var(--tz-red-dark) !important;
+}
+
+.selected-game-thumb {
+    border: 1px solid #f0d7d6 !important;
+    background: #fff3f2 !important;
+}
+
+.selected-game-thumb svg {
+    stroke: var(--tz-red) !important;
+}
+
+.selected-game-meta {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+}
+
+.payment-panel {
+    border-color: #e2e0dc !important;
+    background: #f7f6f4 !important;
+}
+
+.payment-panel h3 {
+    color: var(--tz-ink) !important;
+    font-size: 15px !important;
+}
+
+.payment-panel p {
+    color: #404040 !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+}
+
+.payment-panel .payment-error {
+    color: #b91c1c !important;
+    font-weight: 650;
+}
+
+.status-heading h2 {
+    color: var(--tz-ink) !important;
+    font-size: 18px !important;
+}
+
+.status-message {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+.timeline-item:not(:last-child)::after {
+    background: #dcd9d3 !important;
+}
+
+.timeline-icon {
+    border-color: #d4d2ce !important;
+    color: #525252 !important;
+    background: #f5f5f4 !important;
+}
+
+.timeline-item.current .timeline-icon,
+.timeline-item.done .timeline-icon {
+    border-color: #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.timeline-title {
+    color: var(--tz-ink) !important;
+    font-size: 13.5px !important;
+}
+
+.timeline-description {
+    color: #525252 !important;
+    font-size: 12.5px !important;
+}
+
+.help-heading {
+    color: var(--tz-ink) !important;
+    font-size: 15px !important;
+}
+
+.help-icon {
+    border-color: #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.help-card p {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+.action-button {
+    font-size: 13px !important;
+}
+
+/* Customer Auth (Login & Register) */
+.auth-visual > .visual-content > p {
+    color: #e6e4e2 !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+.auth-visual .feature-item p {
+    color: #d4d1cf !important;
+    font-size: 12.5px !important;
+}
+
+.auth-visual .visual-bottom {
+    border-top-color: rgba(255,255,255,.15) !important;
+    color: #d4d1cf !important;
+    font-size: 12px !important;
+}
+
+.auth-form-area .input-wrap > svg {
+    color: #525252 !important;
+}
+
+.auth-form-area .password-toggle {
+    color: #525252 !important;
+}
+
+.auth-form-area .password-toggle:hover {
+    color: var(--tz-ink) !important;
+}
+
+.password-hint {
+    color: #525252 !important;
+    font-size: 12px !important;
+}
+
+.auth-switch {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+}
+
+.auth-switch a {
+    color: var(--tz-red-dark) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.divider {
+    color: #525252 !important;
+    font-size: 11px !important;
+}
+
+.back-home {
+    min-height: 40px;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+}
+
+.page-footer {
+    color: #525252 !important;
+    font-size: 12px !important;
+}
+
+/* Customer Profile Page */
+.profile-name {
+    color: var(--tz-ink) !important;
+}
+
+.profile-email {
+    color: #525252 !important;
+    font-size: 13px !important;
+}
+
+.account-badge {
+    border-color: #86efac !important;
+    color: #166534 !important;
+    background: #dcfce7 !important;
+    font-size: 12px !important;
+}
+
+.profile-divider {
+    background: #e5e5e5 !important;
+}
+
+.member-info span {
+    color: #525252 !important;
+    font-size: 12.5px !important;
+}
+
+.member-info strong {
+    color: var(--tz-ink) !important;
+    font-size: 13px !important;
+}
+
+.info-row {
+    border-bottom-color: #e5e5e5 !important;
+}
+
+.info-value {
+    color: var(--tz-ink) !important;
+    font-size: 13px !important;
+}
+
+.quick-link {
+    border: 1px solid #e5e5e5 !important;
+    background: #f7f6f4 !important;
+}
+
+.quick-link:hover {
+    border-color: #e6aaa8 !important;
+    background: #fff5f4 !important;
+}
+
+.quick-copy strong {
+    color: var(--tz-ink) !important;
+    font-size: 14px !important;
+}
+
+.quick-copy p {
+    color: #4d4d4d !important;
+    font-size: 12.5px !important;
+}
+
+.quick-arrow {
+    color: var(--tz-red-dark) !important;
+}
+
+.logout-card {
+    border-color: #f0d7d6 !important;
+    background: #fff !important;
+}
+
+.logout-card h3 {
+    color: var(--tz-ink) !important;
+    font-size: 15px !important;
+}
+
+.logout-card p {
+    color: #4d4d4d !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+/* Customer History Page */
+.page-intro {
+    border: 0 !important;
+    border-radius: 14px !important;
+    color: #fff !important;
+    background: linear-gradient(112deg, #171717 0%, #211918 68%, #2c1716 100%) !important;
+}
+
+.page-intro::after {
+    display: none !important;
+}
+
+.page-intro h1 {
+    color: #fff !important;
+}
+
+.page-intro h1 span {
+    color: #ff8e88 !important;
+}
+
+.page-intro p {
+    color: #e6e4e2 !important;
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+}
+
+.intro-icon {
+    border-color: rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    background: #24201f !important;
+    transform: none !important;
+}
+
+.order-code {
+    font-size: 14px !important;
+}
+
+.game-icon {
+    border: 1px solid #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.game-name {
+    color: var(--tz-ink) !important;
+    font-size: 15px !important;
+}
+
+.game-package {
+    color: #4d4d4d !important;
+    font-size: 12.5px !important;
+}
+
+.order-detail-label {
+    color: #525252 !important;
+    font-size: 11.5px !important;
+}
+
+.order-price {
+    color: var(--tz-ink) !important;
+    font-size: 16px !important;
+}
+
+.order-action {
+    border-color: #f0d7d6 !important;
+    color: var(--tz-red-dark) !important;
+    background: #fff5f4 !important;
+    font-size: 12.5px !important;
+}
+
+.order-action:hover {
+    border-color: var(--tz-red) !important;
+    color: #fff !important;
+    background: var(--tz-red) !important;
+}
+
+.empty-icon {
+    border-color: #f0d7d6 !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.empty-state h3,
+.filter-empty h3 {
+    color: var(--tz-ink) !important;
+    font-size: 18px !important;
+}
+
+.empty-state p,
+.filter-empty p {
+    color: #4d4d4d !important;
+    font-size: 13.5px !important;
+}
+
+.primary-button {
+    background: var(--tz-red) !important;
+    color: #fff !important;
+    font-size: 13px !important;
+}
+
+.primary-button:hover {
+    background: var(--tz-red-dark) !important;
+}
+
+/* Admin Auth (Login) */
+.admin-auth .visual-content p,
+.admin-auth .feature {
+    color: #ede6e0 !important;
+    font-size: 13px !important;
+}
+
+.admin-auth .visual-content p {
+    font-size: 14px !important;
+}
+
+.admin-auth .feature-check {
+    border-color: rgba(239, 177, 139, .3) !important;
+    color: #f4bea0 !important;
+    background: rgba(198, 94, 57, .2) !important;
+}
+
+.admin-auth .visual-footer {
+    color: #d6cbc4 !important;
+    font-size: 12px !important;
+}
+
+.admin-auth .toggle-password {
+    color: #5c534d !important;
+}
+
+.admin-auth .toggle-password:hover {
+    color: #272321 !important;
+    background: #f5f2ef !important;
+}
+
+.admin-auth .back-links a {
+    color: #a9482b !important;
+    font-size: 13px !important;
+}
+
+.admin-auth .back-links .back-home {
+    color: #403832 !important;
+    font-size: 13px !important;
+}
+
+/* Admin Panel (Orders, Games, Packages) */
+.admin-panel .top-nav a {
+    color: #403832 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .top-nav a.active,
+.admin-panel .top-nav a:hover {
+    color: #272321 !important;
+}
+
+.admin-panel .page-intro p,
+.admin-panel .hero p {
+    color: #ece4df !important;
+    font-size: 14px !important;
+}
+
+.admin-panel .stat-label {
+    color: #514740 !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .section-heading p,
+.admin-panel .card-heading p,
+.admin-panel .form-card-header p {
+    color: #514740 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .table-shell th,
+.admin-panel table thead th {
+    color: #403832 !important;
+    font-size: 11.5px !important;
+}
+
+.admin-panel .table-shell td,
+.admin-panel table td {
+    color: #272321 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .order-code {
+    color: #963f24 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel .order-date,
+.admin-panel .package-id,
+.admin-panel .game-slug {
+    color: #5c534d !important;
+    font-size: 11.5px !important;
+}
+
+.admin-panel .game-icon,
+.admin-panel .package-icon {
+    border-color: #f0d7ca !important;
+    color: #b45130 !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .game-name,
+.admin-panel .package-name,
+.admin-panel .game-title,
+.admin-panel .price,
+.admin-panel .customer-id,
+.admin-panel .quantity {
+    color: #272321 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .package-name,
+.admin-panel .game-title,
+.admin-panel .price {
+    font-weight: 750 !important;
+}
+
+.admin-panel .package-name,
+.admin-panel .game-description {
+    color: #514740 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel td .package-name {
+    color: #272321 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .game-cell .package-name {
+    color: #514740 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.admin-panel .game-dot {
+    background: #b45130 !important;
+    box-shadow: none !important;
+}
+
+.admin-panel .game-theme {
+    color: #403832 !important;
+    border-color: #e6ddd7 !important;
+    background: #faf8f6 !important;
+    font-size: 11.5px !important;
+}
+
+.admin-panel .action-button {
+    border: 1px solid #d8ccc5 !important;
+    border-radius: 7px !important;
+    color: #272321 !important;
+    background: #fff !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .action-button:hover {
+    border-color: #b45130 !important;
+    color: #963f24 !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .action-button.toggle-on,
+.admin-panel .action-button.action-toggle {
+    border-color: #fdba74 !important;
+    color: #9a3412 !important;
+    background: #fff7ed !important;
+}
+
+.admin-panel .action-button.toggle-off {
+    border-color: #86efac !important;
+    color: #166534 !important;
+    background: #f0fdf4 !important;
+}
+
+.admin-panel .action-button.action-delete {
+    border-color: #fca5a5 !important;
+    color: #991b1b !important;
+    background: #fef2f2 !important;
+}
+
+.admin-panel .table-footer {
+    border-top-color: #e6ddd7 !important;
+    color: #514740 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel .pagination nav span span,
+.admin-panel .pagination nav span a,
+.admin-panel .pagination nav a {
+    border-color: #d8ccc5 !important;
+    color: #272321 !important;
+    background: #fff !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .pagination nav span[aria-current] span {
+    border-color: #b45130 !important;
+    color: #fff !important;
+    background: #b45130 !important;
+}
+
+.admin-panel .pagination nav a:hover {
+    border-color: #b45130 !important;
+    color: #963f24 !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .empty-icon {
+    border-color: #f0d7ca !important;
+    color: #b45130 !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .empty-state h3 {
+    color: #272321 !important;
+    font-size: 18px !important;
+}
+
+.admin-panel .empty-state p,
+.admin-panel .filter-empty {
+    color: #514740 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .footer-brand,
+.admin-panel .footer-links a {
+    color: #514740 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel .footer-links a:hover {
+    color: #b45130 !important;
+}
+
+/* Admin Forms & Live Preview */
+.admin-panel .breadcrumb {
+    color: #514740 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel .breadcrumb strong {
+    color: #272321 !important;
+}
+
+.admin-panel .required,
+.admin-panel .required-mark {
+    color: #b45130 !important;
+}
+
+.admin-panel .input-wrap > svg {
+    color: #5c534d !important;
+}
+
+.admin-panel .field-hint {
+    color: #514740 !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .field-error {
+    color: #991b1b !important;
+    font-size: 12px !important;
+}
+
+.admin-panel select.control,
+.admin-panel select.form-control {
+    color-scheme: light !important;
+}
+
+.admin-panel .status-option {
+    border-color: #d9cec7 !important;
+    color: #272321 !important;
+    background: #fff !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .status-option:has(input:checked) {
+    border-color: #b45130 !important;
+    color: #272321 !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .status-field {
+    border-color: #e6ddd7 !important;
+    background: #faf8f6 !important;
+}
+
+.admin-panel .status-copy strong {
+    color: #272321 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .status-copy span {
+    color: #514740 !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .preview-cover {
+    border-color: #f0d7ca !important;
+    background: #fbf0e9 !important;
+}
+
+.admin-panel .preview-cover::before,
+.admin-panel .preview-cover::after {
+    border-color: rgba(180, 81, 48, .15) !important;
+}
+
+.admin-panel .preview-symbol {
+    border-color: #f0d7ca !important;
+    color: #b45130 !important;
+    background: #fff !important;
+}
+
+.admin-panel .preview-name,
+.admin-panel .preview-package-name {
+    color: #272321 !important;
+    font-size: 18px !important;
+}
+
+.admin-panel .preview-game {
+    color: #514740 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .preview-price {
+    border-top-color: #e6ddd7 !important;
+}
+
+.admin-panel .preview-price span {
+    color: #514740 !important;
+    font-size: 12px !important;
+}
+
+.admin-panel .preview-price strong {
+    color: #b45130 !important;
+}
+
+.admin-panel .preview-quantity {
+    border-color: #e6ddd7 !important;
+    color: #272321 !important;
+    background: #faf8f6 !important;
+    font-size: 12.5px !important;
+}
+
+.admin-panel .preview-quantity svg {
+    color: #b45130 !important;
+}
+
+.admin-panel .guide-title {
+    color: #272321 !important;
+    font-size: 14px !important;
+}
+
+.admin-panel .guide-title svg {
+    color: #b45130 !important;
+}
+
+.admin-panel .guide-item {
+    color: #4b423d !important;
+    font-size: 12.5px !important;
+    line-height: 1.65 !important;
+}
+
+.admin-panel .guide-number {
+    border-color: #f0d7ca !important;
+    color: #b45130 !important;
+    background: #fbf0e9 !important;
+    font-size: 11px !important;
+}
+
+.admin-panel .side-info strong {
+    color: #272321 !important;
+    font-size: 13px !important;
+}
+
+.admin-panel .side-info p {
+    color: #4b423d !important;
+    font-size: 12.5px !important;
+}
+
+@media (max-width: 640px) {
+    .mobile-nav a {
+        color: #262626 !important;
+        font-size: 12.5px !important;
+    }
+
+    .home-page .game-description,
+    .home-page .step-card p {
+        font-size: 12px !important;
+    }
+}
+
+/* ==========================================================================
+   Bukti Pesanan / Order Receipt Redesign & Print Styles
+   ========================================================================== */
+.print-header {
+    display: none;
+}
+
+.order-receipt-page .content-layout {
+    grid-template-columns: minmax(0, 1.32fr) minmax(320px, .82fr) !important;
+    gap: 22px !important;
+    margin-top: 24px !important;
+}
+
+.order-receipt-page .receipt-card,
+.order-receipt-page .selected-game-card,
+.order-receipt-page .status-card,
+.order-receipt-page .help-card {
+    border: 1px solid #dfddd7 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 24px rgba(23, 23, 23, .04) !important;
+}
+
+.order-receipt-page .card-heading {
+    padding: 22px 26px !important;
+    background: #faf9f7 !important;
+}
+
+.order-receipt-page .confirmation-body {
+    padding: 26px !important;
+}
+
+.order-receipt-page .confirmation-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border: 1px solid #cdeed9;
+    border-radius: 13px;
+    background: #f3fbf6;
+}
+
+.order-receipt-page .confirmation-icon {
+    width: 48px !important;
+    height: 48px !important;
+    border: 1px solid #9ae0b6 !important;
+    border-radius: 13px !important;
+    color: #15803d !important;
+    background: #dcfce7 !important;
+}
+
+.order-receipt-page .confirmation-title {
+    margin: 0 0 4px !important;
+    color: #14532d !important;
+    font-size: 18px !important;
+    font-weight: 850 !important;
+}
+
+.order-receipt-page .confirmation-description {
+    color: #166534 !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+}
+
+.order-receipt-page .code-box {
+    padding: 20px !important;
+    border: 1.5px dashed #cfc9be !important;
+    border-radius: 14px !important;
+    background: #f8f7f5 !important;
+}
+
+.order-receipt-page .code-label {
+    color: #525252 !important;
+    font-size: 11.5px !important;
+    font-weight: 750 !important;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.order-receipt-page .order-code {
+    margin-top: 4px;
+    color: #171717 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(19px, 2.2vw, 25px) !important;
+    font-weight: 850 !important;
+    letter-spacing: .5px !important;
+}
+
+.order-receipt-page .copy-button {
+    min-height: 34px;
+    padding: 6px 13px !important;
+    border: 1px solid #d4d1ca !important;
+    border-radius: 8px !important;
+    color: #171717 !important;
+    background: #fff !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    transition: .18s ease;
+}
+
+.order-receipt-page .copy-button:hover {
+    border-color: #171717 !important;
+    background: #f0efec !important;
+}
+
+.order-receipt-page .copy-button.copied {
+    border-color: #86efac !important;
+    color: #166534 !important;
+    background: #dcfce7 !important;
+}
+
+.order-receipt-page .order-date {
+    margin-top: 10px !important;
+    color: #525252 !important;
+    font-size: 12.5px !important;
+    font-weight: 550;
+}
+
+.order-receipt-page .details-list {
+    margin-top: 22px !important;
+}
+
+.order-receipt-page .detail-row {
+    align-items: center !important;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #eceae5 !important;
+}
+
+.order-receipt-page .detail-label {
+    color: #525252 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+
+.order-receipt-page .detail-value {
+    color: #171717 !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+}
+
+.payment-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid #d4d2ce;
+    border-radius: 999px;
+    color: #262626;
+    background: #f3f2ef;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.payment-pill-paid {
+    border-color: #86efac;
+    color: #166534;
+    background: #dcfce7;
+}
+
+.payment-pill-pending {
+    border-color: #fcd34d;
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.payment-pill-unpaid {
+    border-color: #fdba74;
+    color: #9a3412;
+    background: #ffedd5;
+}
+
+.payment-pill-failed,
+.payment-pill-cancelled {
+    border-color: #fca5a5;
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.payment-pill-refunded,
+.payment-pill-partially_refunded,
+.payment-pill-untracked {
+    border-color: #d1d5db;
+    color: #374151;
+    background: #f3f4f6;
+}
+
+.order-receipt-page .total-row {
+    margin-top: 22px !important;
+    padding: 18px 20px !important;
+    border: 1.5px solid #f2c8c6 !important;
+    border-radius: 13px !important;
+    background: #fff5f4 !important;
+}
+
+.order-receipt-page .total-row span {
+    color: #262626 !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+}
+
+.order-receipt-page .total-row strong {
+    color: #c62828 !important;
+    font-size: clamp(21px, 2.5vw, 27px) !important;
+    font-weight: 900 !important;
+}
+
+.selected-game-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.selected-game-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1 1 260px;
+}
+
+.selected-game-thumb {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #f0d7d6 !important;
+    border-radius: 14px !important;
+    color: var(--tz-red) !important;
+    background: #fff3f2 !important;
+}
+
+.selected-game-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.selected-game-thumb svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--tz-red) !important;
+}
+
+.selected-game-copy {
+    min-width: 0;
+}
+
+.selected-game-copy .section-kicker {
+    margin-bottom: 4px !important;
+}
+
+.selected-game-copy h3 {
+    margin: 0 0 5px !important;
+    color: #171717 !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+}
+
+.selected-game-meta {
+    margin: 0;
+    color: #4d4d4d !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+}
+
+.selected-game-actions {
+    margin-top: 0 !important;
+    flex-shrink: 0;
+}
+
+.order-receipt-page .status-card,
+.order-receipt-page .help-card {
+    padding: 24px !important;
+    background: #fff !important;
+}
+
+.order-receipt-page .payment-panel {
+    margin-bottom: 24px !important;
+    padding: 18px !important;
+    border: 1px solid #e2dfd9 !important;
+    border-radius: 13px !important;
+    background: #f8f7f5 !important;
+}
+
+.order-receipt-page .payment-panel h3 {
+    color: #171717 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.order-receipt-page .payment-panel p {
+    margin-top: 8px !important;
+    color: #404040 !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+}
+
+.order-receipt-page .payment-button {
+    min-height: 46px !important;
+    margin-top: 14px !important;
+    font-size: 14px !important;
+}
+
+.order-receipt-page .status-timeline {
+    margin-top: 22px !important;
+}
+
+.order-receipt-page .timeline-item {
+    gap: 14px !important;
+    padding-bottom: 22px !important;
+}
+
+.order-receipt-page .timeline-item:not(:last-child)::after {
+    top: 32px !important;
+    left: 14px !important;
+    width: 2px !important;
+    background: #e2dfd9 !important;
+}
+
+.order-receipt-page .timeline-icon {
+    width: 30px !important;
+    height: 30px !important;
+    border: 1.5px solid #d4d1ca !important;
+    color: #525252 !important;
+    background: #f5f4f1 !important;
+}
+
+.order-receipt-page .timeline-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.order-receipt-page .timeline-item.current .timeline-icon {
+    border-color: #f0b2af !important;
+    color: #c62828 !important;
+    background: #fff3f2 !important;
+}
+
+.order-receipt-page .timeline-item.done .timeline-icon {
+    border-color: #15803d !important;
+    color: #fff !important;
+    background: #16a34a !important;
+}
+
+.order-receipt-page .timeline-title {
+    padding-top: 4px !important;
+    color: #171717 !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+}
+
+.order-receipt-page .timeline-description {
+    margin-top: 4px !important;
+    color: #525252 !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+}
+
+.order-receipt-page .help-heading {
+    font-size: 16px !important;
+}
+
+.order-receipt-page .actions {
+    gap: 10px !important;
+    margin-top: 18px !important;
+}
+
+.order-receipt-page .action-button {
+    min-height: 44px !important;
+    font-size: 13.5px !important;
+}
+
+@media (max-width: 800px) {
+    .order-receipt-page .content-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .order-receipt-page .right-column {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .order-receipt-page .confirmation-body,
+    .order-receipt-page .card-heading,
+    .order-receipt-page .status-card,
+    .order-receipt-page .help-card {
+        padding: 18px !important;
+    }
+
+    .order-receipt-page .confirmation-status {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .order-receipt-page .confirmation-title {
+        font-size: 16px !important;
+    }
+
+    .order-receipt-page .confirmation-description {
+        font-size: 13px !important;
+    }
+
+    .order-receipt-page .code-box {
+        padding: 16px !important;
+    }
+
+    .order-receipt-page .order-code {
+        font-size: 18px !important;
+    }
+
+    .order-receipt-page .detail-row {
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .order-receipt-page .detail-label,
+    .order-receipt-page .detail-value {
+        font-size: 13px !important;
+    }
+
+    .order-receipt-page .total-row {
+        padding: 15px 16px !important;
+    }
+
+    .selected-game-actions {
+        width: 100%;
+    }
+
+    .selected-game-actions .action-button {
+        width: 100%;
+    }
+}
+
+@media print {
+    body {
+        color: #111827 !important;
+        background: #fff !important;
+    }
+
+    .order-receipt-page {
+        width: 100% !important;
+        max-width: 720px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .order-receipt-page .main-column {
+        padding: 0 !important;
+    }
+
+    .order-receipt-page .topbar,
+    .order-receipt-page .breadcrumb,
+    .order-receipt-page .hero,
+    .order-receipt-page .right-column,
+    .order-receipt-page .selected-game-card,
+    .order-receipt-page .copy-button,
+    .order-receipt-page .actions,
+    .order-receipt-page .footer {
+        display: none !important;
+    }
+
+    .print-header {
+        display: flex !important;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #171717;
+    }
+
+    .print-brand strong {
+        display: block;
+        color: #171717;
+        font-size: 22px;
+        font-weight: 850;
+        letter-spacing: -.6px;
+    }
+
+    .print-brand span {
+        display: block;
+        margin-top: 2px;
+        color: #4b5563;
+        font-size: 12px;
+    }
+
+    .print-meta {
+        text-align: right;
+        color: #374151;
+        font-size: 11.5px;
+        line-height: 1.6;
+    }
+
+    .print-meta span {
+        display: block;
+    }
+
+    .order-receipt-page .content-layout {
+        display: block !important;
+        margin: 0 !important;
+    }
+
+    .order-receipt-page .receipt-card {
+        border: 1px solid #d1d5db !important;
+        border-radius: 10px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .order-receipt-page .card-heading {
+        border-bottom: 1px solid #e5e7eb !important;
+        background: #fff !important;
+        padding: 16px 20px !important;
+    }
+
+    .order-receipt-page .confirmation-body {
+        padding: 20px !important;
+    }
+
+    .order-receipt-page .confirmation-status {
+        border-color: #d1d5db !important;
+        background: #fff !important;
+    }
+
+    .order-receipt-page .confirmation-icon {
+        border-color: #9ca3af !important;
+        color: #111827 !important;
+        background: #f9fafb !important;
+    }
+
+    .order-receipt-page .confirmation-title,
+    .order-receipt-page .confirmation-description {
+        color: #111827 !important;
+    }
+
+    .order-receipt-page .code-box {
+        border: 1.5px dashed #9ca3af !important;
+        background: #fff !important;
+    }
+
+    .order-receipt-page .detail-row {
+        border-bottom-color: #e5e7eb !important;
+    }
+
+    .order-receipt-page .detail-label {
+        color: #4b5563 !important;
+    }
+
+    .order-receipt-page .detail-value,
+    .order-receipt-page .order-code,
+    .order-receipt-page .order-date {
+        color: #111827 !important;
+    }
+
+    .order-receipt-page .status-badge,
+    .order-receipt-page .payment-pill {
+        border-color: #9ca3af !important;
+        color: #111827 !important;
+        background: #fff !important;
+    }
+
+    .order-receipt-page .total-row {
+        border: 1.5px solid #111827 !important;
+        background: #fff !important;
+    }
+
+    .order-receipt-page .total-row span,
+    .order-receipt-page .total-row strong {
+        color: #111827 !important;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+main,
+header,
+footer,
+nav,
+section,
+article,
+aside,
+form,
+.page-shell,
+.app-layout,
+.main-column,
+.left-column,
+.right-column,
+.content-layout,
+.auth-wrapper,
+.form-grid,
+.table-shell {
+    min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.table-shell {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+    .topbar,
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .top-actions,
+    .footer-links {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .page-shell,
+    .main-column {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+
+    .brand-name,
+    .package-name,
+    .game-card h3,
+    .summary-line strong,
+    .detail-value {
+        overflow-wrap: anywhere;
+    }
+}
+
+:root {
+    --tz-shadow-card: 0 5px 18px rgba(23, 23, 23, .05);
+    --tz-shadow-card-hover: 0 12px 28px rgba(23, 23, 23, .1);
+    --tz-shadow-action: 0 4px 12px rgba(229, 58, 53, .16);
+}
+
+.info-card,
+.stat-card,
+.game-card,
+.order-card,
+.step-card,
+.card,
+.form-card,
+.preview-card,
+.guide-card,
+.table-shell,
+.summary-card,
+.auth-wrapper,
+.login-shell {
+    box-shadow: var(--tz-shadow-card) !important;
+}
+
+.game-card,
+.order-card,
+.step-card,
+.package-option {
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+.game-card:hover,
+.order-card:hover,
+.step-card:hover {
+    box-shadow: var(--tz-shadow-card-hover) !important;
+}
+
+.package-option:hover {
+    box-shadow: 0 8px 20px rgba(23, 23, 23, .08) !important;
+}
+
+.package-option.selected {
+    box-shadow:
+        0 6px 18px rgba(229, 58, 53, .08),
+        inset 0 0 0 1px rgba(229, 58, 53, .16) !important;
+}
+
+.primary-btn,
+.game-button,
+.submit-button,
+.action-primary,
+.button-primary,
+.search-button {
+    box-shadow: var(--tz-shadow-action) !important;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-color .18s ease,
+        border-color .18s ease !important;
+}
+
+.primary-btn:hover,
+.game-button:hover,
+.submit-button:hover,
+.action-primary:hover,
+.button-primary:hover,
+.search-button:hover {
+    box-shadow: 0 7px 18px rgba(229, 58, 53, .24) !important;
+}
+
+.primary-btn:active,
+.game-button:active,
+.submit-button:active,
+.action-primary:active,
+.button-primary:active,
+.search-button:active {
+    transform: translateY(0) scale(.99);
+}
+
+.admin-panel .table-shell,
+.admin-panel .form-card,
+.admin-panel .preview-card,
+.admin-panel .guide-card,
+.admin-panel .side-card,
+.admin-panel .card {
+    box-shadow: var(--tz-shadow-card) !important;
 }

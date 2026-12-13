@@ -1094,7 +1094,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=10') }}">
+    <link rel="stylesheet" href="{{ asset('css/topupzone-refresh.css?v=16') }}">
 </head>
 <body>
     @php
@@ -1183,7 +1183,7 @@
                                 <path d="M8 12h4m-2-2v4m6-2h.01"></path>
                             </svg>
                         </span>
-                        <span class="brand-name">TopUp<span>Zone</span></span>
+                        <span class="brand-name">TopUp <span>Game Zone</span></span>
                     </a>
 
                     <nav class="top-nav" aria-label="Navigasi admin">
