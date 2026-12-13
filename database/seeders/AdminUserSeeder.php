@@ -10,13 +10,17 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
+        $password = env('ADMIN_PASSWORD');
+
+        if (! $password) {
+            return;
+        }
+
         User::updateOrCreate(
-            [
-                'email' => 'admin@topupzone.test',
-            ],
+            ['email' => 'admin@topupzone.test'],
             [
                 'name' => 'Admin TopUpZone',
-                'password' => Hash::make('Admin123!'),
+                'password' => Hash::make($password),
                 'is_admin' => true,
             ]
         );
